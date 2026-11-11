@@ -7,6 +7,10 @@
     android:orientation="vertical"
     tools:context=".controller.MainActivity">
 
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/mi_toolbar" />
+
     <TextView
         android:id="@+id/tvBienvenida"
         android:layout_width="wrap_content"

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item android:id="@+id/menu_mis_mascotas"
+        android:title="@string/menu_mis_mascotas"
+        app:showAsAction="never"/>
+
+    <item android:id="@+id/menu_registrar_mascota"
+        android:title="@string/menu_registrar_mascota"
+        app:showAsAction="never"/>
+
+    <item android:id="@+id/menu_registrar_vacuna"
+        android:title="@string/menu_registrar_vacuna"
+        app:showAsAction="never"/>
+</menu>
