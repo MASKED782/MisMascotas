@@ -24,6 +24,26 @@
     <string name="error_sexo">Seleccione el sexo</string>
     <string name="mascota_registrada">Mascota registrada</string>
 
+    <string name="titulo_registro_vacuna">Registrar vacuna</string>
+    <string name="etiqueta_vacuna">Vacuna</string>
+    <string name="hint_vacuna">Ej. Antirrábica</string>
+    <string name="etiqueta_dosis">Número de dosis</string>
+    <string name="etiqueta_fecha">Fecha de aplicación</string>
+    <string name="hint_fecha">Ej. 10/11/2026</string>
+    <string name="etiqueta_lote">Lote</string>
+    <string name="hint_lote">Ej. L2026-45</string>
+    <string name="recordar_proxima_dosis">Recordar la próxima dosis</string>
+    <string name="error_dosis">Seleccione el número de dosis</string>
+    <string name="vacuna_registrada">Vacuna registrada</string>
+
+    <string-array name="dosis">
+        <item>Seleccione la dosis</item>
+        <item>Primera dosis</item>
+        <item>Segunda dosis</item>
+        <item>Tercera dosis</item>
+        <item>Refuerzo anual</item>
+    </string-array>
+
     <string-array name="especies">
         <item>Seleccione una especie</item>
         <item>Perro</item>

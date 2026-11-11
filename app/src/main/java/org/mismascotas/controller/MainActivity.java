@@ -50,7 +50,8 @@ public class MainActivity extends AppCompatActivity {
             startActivity(i);
         }
         if (item.getItemId() == R.id.menu_registrar_vacuna) {
-            Toast.makeText(this, R.string.menu_registrar_vacuna, Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(this, RegistroVacunaActivity.class);
+            startActivity(i);
         }
         return super.onOptionsItemSelected(item);
     }
