@@ -1,7 +1,7 @@
 package org.mismascotas.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -39,8 +39,15 @@ public class ListaMascotasActivity extends AppCompatActivity {
 
         RecyclerView rv = findViewById(R.id.rvMascotas);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        MascotaAdapter adapter = new MascotaAdapter(datos, m ->
-                Toast.makeText(this, m.getNombre(), Toast.LENGTH_SHORT).show());
+        MascotaAdapter adapter = new MascotaAdapter(datos, m -> {
+            Intent i = new Intent(this, DetalleMascotaActivity.class);
+            i.putExtra("nombre", m.getNombre());
+            i.putExtra("especie", m.getEspecie());
+            i.putExtra("raza", m.getRaza());
+            i.putExtra("sexo", m.getSexo());
+            i.putExtra("peso", String.valueOf(m.getPeso()));
+            startActivity(i);
+        });
         rv.setAdapter(adapter);
     }
 }

@@ -36,6 +36,8 @@
     <string name="error_dosis">Seleccione el número de dosis</string>
     <string name="vacuna_registrada">Vacuna registrada</string>
 
+    <string name="titulo_detalle_mascota">Detalle de la mascota</string>
+
     <string-array name="dosis">
         <item>Seleccione la dosis</item>
         <item>Primera dosis</item>

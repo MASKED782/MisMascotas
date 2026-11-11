@@ -36,6 +36,11 @@
             android:exported="false"
             android:label="@string/menu_mis_mascotas"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.DetalleMascotaActivity"
+            android:exported="false"
+            android:label="@string/titulo_detalle_mascota"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
