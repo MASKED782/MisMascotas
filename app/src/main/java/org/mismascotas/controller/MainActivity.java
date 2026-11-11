@@ -5,7 +5,6 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
 import android.view.MenuItem;
-import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -43,7 +42,8 @@ public class MainActivity extends AppCompatActivity {
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
         if (item.getItemId() == R.id.menu_mis_mascotas) {
-            Toast.makeText(this, R.string.menu_mis_mascotas, Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(this, ListaMascotasActivity.class);
+            startActivity(i);
         }
         if (item.getItemId() == R.id.menu_registrar_mascota) {
             Intent i = new Intent(this, RegistroMascotaActivity.class);

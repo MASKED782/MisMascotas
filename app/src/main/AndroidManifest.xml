@@ -31,6 +31,11 @@
             android:exported="false"
             android:label="@string/titulo_registro_vacuna"
             android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.ListaMascotasActivity"
+            android:exported="false"
+            android:label="@string/menu_mis_mascotas"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
