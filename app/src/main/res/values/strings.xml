@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">MisMascotas</string>
+    <string name="bienvenida">Bienvenido a MisMascotas</string>
+    <string name="descripcion_inicio">Lleva el cuidado de tus mascotas en un solo lugar.</string>
+</resources>
