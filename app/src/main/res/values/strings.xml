@@ -5,4 +5,31 @@
     <string name="menu_mis_mascotas">Mis mascotas</string>
     <string name="menu_registrar_mascota">Registrar mascota</string>
     <string name="menu_registrar_vacuna">Registrar vacuna</string>
+
+    <string name="titulo_registro_mascota">Registrar mascota</string>
+    <string name="etiqueta_nombre">Nombre</string>
+    <string name="hint_nombre">Ej. Firulais</string>
+    <string name="etiqueta_especie">Especie</string>
+    <string name="etiqueta_raza">Raza</string>
+    <string name="hint_raza">Ej. Labrador</string>
+    <string name="etiqueta_sexo">Sexo</string>
+    <string name="macho">Macho</string>
+    <string name="hembra">Hembra</string>
+    <string name="etiqueta_peso">Peso (kg)</string>
+    <string name="hint_peso">Ej. 12.5</string>
+    <string name="esterilizado">Esterilizado</string>
+    <string name="guardar">Guardar</string>
+    <string name="error_campos_vacios">Complete todos los campos</string>
+    <string name="error_especie">Seleccione una especie</string>
+    <string name="error_sexo">Seleccione el sexo</string>
+    <string name="mascota_registrada">Mascota registrada</string>
+
+    <string-array name="especies">
+        <item>Seleccione una especie</item>
+        <item>Perro</item>
+        <item>Gato</item>
+        <item>Ave</item>
+        <item>Conejo</item>
+        <item>Otro</item>
+    </string-array>
 </resources>

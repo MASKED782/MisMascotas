@@ -1,5 +1,6 @@
 package org.mismascotas.controller;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuInflater;
@@ -45,7 +46,8 @@ public class MainActivity extends AppCompatActivity {
             Toast.makeText(this, R.string.menu_mis_mascotas, Toast.LENGTH_SHORT).show();
         }
         if (item.getItemId() == R.id.menu_registrar_mascota) {
-            Toast.makeText(this, R.string.menu_registrar_mascota, Toast.LENGTH_SHORT).show();
+            Intent i = new Intent(this, RegistroMascotaActivity.class);
+            startActivity(i);
         }
         if (item.getItemId() == R.id.menu_registrar_vacuna) {
             Toast.makeText(this, R.string.menu_registrar_vacuna, Toast.LENGTH_SHORT).show();

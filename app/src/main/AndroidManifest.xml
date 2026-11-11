@@ -21,6 +21,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".controller.RegistroMascotaActivity"
+            android:exported="false"
+            android:label="@string/titulo_registro_mascota"
+            android:windowSoftInputMode="adjustResize" />
     </application>
 
 </manifest>
