@@ -16,12 +16,19 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import org.mismascotas.R;
+import org.mismascotas.model.AppDatabase;
+import org.mismascotas.model.Mascota;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class RegistroMascotaActivity extends AppCompatActivity {
     EditText etNombre, etRaza, etPeso;
     Spinner spEspecie;
     RadioGroup rgSexo;
     Button btnGuardarMascota;
+    AppDatabase db;
+    ExecutorService io;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -36,6 +43,9 @@ public class RegistroMascotaActivity extends AppCompatActivity {
 
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
+
+        db = AppDatabase.getInstance(this);
+        io = Executors.newSingleThreadExecutor();
 
         etNombre = findViewById(R.id.etNombre);
         etRaza = findViewById(R.id.etRaza);
@@ -58,8 +68,23 @@ public class RegistroMascotaActivity extends AppCompatActivity {
                 } else if (rgSexo.getCheckedRadioButtonId() == -1) {
                     Toast.makeText(RegistroMascotaActivity.this, R.string.error_sexo, Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(RegistroMascotaActivity.this, R.string.mascota_registrada, Toast.LENGTH_SHORT).show();
-                    finish();
+                    String especie = spEspecie.getSelectedItem().toString();
+                    String sexo;
+                    if (rgSexo.getCheckedRadioButtonId() == R.id.rbMacho) {
+                        sexo = getString(R.string.macho);
+                    } else {
+                        sexo = getString(R.string.hembra);
+                    }
+
+                    Mascota m = new Mascota(nombre, especie, raza, sexo, Double.parseDouble(peso));
+
+                    io.execute(() -> {
+                        db.mascotaDao().insertar(m);
+                        runOnUiThread(() -> {
+                            Toast.makeText(RegistroMascotaActivity.this, R.string.mascota_registrada, Toast.LENGTH_SHORT).show();
+                            finish();
+                        });
+                    });
                 }
             }
         });
