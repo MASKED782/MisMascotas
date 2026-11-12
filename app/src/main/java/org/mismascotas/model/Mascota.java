@@ -1,6 +1,13 @@
 package org.mismascotas.model;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "mascotas")
 public class Mascota {
+    @PrimaryKey(autoGenerate = true)
+    public int id;
+
     private String nombre;
     private String especie;
     private String raza;
