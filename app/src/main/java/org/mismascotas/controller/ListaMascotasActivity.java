@@ -13,13 +13,19 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import org.mismascotas.R;
-import org.mismascotas.model.DatosEjemplo;
+import org.mismascotas.model.AppDatabase;
 import org.mismascotas.model.Mascota;
 import org.mismascotas.view.MascotaAdapter;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class ListaMascotasActivity extends AppCompatActivity {
+    MascotaAdapter adapter;
+    AppDatabase db;
+    ExecutorService io;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -35,11 +41,12 @@ public class ListaMascotasActivity extends AppCompatActivity {
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 
-        List<Mascota> datos = DatosEjemplo.getMascotas();
+        db = AppDatabase.getInstance(this);
+        io = Executors.newSingleThreadExecutor();
 
         RecyclerView rv = findViewById(R.id.rvMascotas);
         rv.setLayoutManager(new LinearLayoutManager(this));
-        MascotaAdapter adapter = new MascotaAdapter(datos, m -> {
+        adapter = new MascotaAdapter(new ArrayList<>(), m -> {
             Intent i = new Intent(this, DetalleMascotaActivity.class);
             i.putExtra("nombre", m.getNombre());
             i.putExtra("especie", m.getEspecie());
@@ -49,5 +56,10 @@ public class ListaMascotasActivity extends AppCompatActivity {
             startActivity(i);
         });
         rv.setAdapter(adapter);
+
+        io.execute(() -> {
+            List<Mascota> lista = db.mascotaDao().listar();
+            runOnUiThread(() -> adapter.setDatos(lista));
+        });
     }
 }

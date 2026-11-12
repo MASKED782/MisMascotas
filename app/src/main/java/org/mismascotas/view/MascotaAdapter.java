@@ -20,12 +20,17 @@ public class MascotaAdapter
         void onItemClick(Mascota mascota);
     }
 
-    private final List<Mascota> lista;
+    private List<Mascota> lista;
     private final OnItemClickListener listener;
 
     public MascotaAdapter(List<Mascota> lista, OnItemClickListener listener) {
         this.lista = lista;
         this.listener = listener;
+    }
+
+    public void setDatos(List<Mascota> datos) {
+        this.lista = datos;
+        notifyDataSetChanged();
     }
 
     public static class ViewHolder extends RecyclerView.ViewHolder {
