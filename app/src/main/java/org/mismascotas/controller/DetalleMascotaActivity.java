@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -22,7 +23,7 @@ import java.util.concurrent.Executors;
 
 public class DetalleMascotaActivity extends AppCompatActivity {
     TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso;
-    Button btnEditarMascota;
+    Button btnEditarMascota, btnEliminarMascota;
     AppDatabase db;
     ExecutorService io;
     String id;
@@ -50,6 +51,7 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         tvDetalleSexo = findViewById(R.id.tvDetalleSexo);
         tvDetallePeso = findViewById(R.id.tvDetallePeso);
         btnEditarMascota = findViewById(R.id.btnEditarMascota);
+        btnEliminarMascota = findViewById(R.id.btnEliminarMascota);
 
         id = getIntent().getStringExtra("id");
 
@@ -59,6 +61,20 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                 Intent i = new Intent(DetalleMascotaActivity.this, RegistroMascotaActivity.class);
                 i.putExtra("id", id);
                 startActivity(i);
+            }
+        });
+
+        btnEliminarMascota.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                io.execute(() -> {
+                    Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
+                    db.mascotaDao().eliminar(m);
+                    runOnUiThread(() -> {
+                        Toast.makeText(DetalleMascotaActivity.this, R.string.mascota_eliminada, Toast.LENGTH_SHORT).show();
+                        finish();
+                    });
+                });
             }
         });
     }
