@@ -37,6 +37,9 @@
     <string name="vacuna_registrada">Vacuna registrada</string>
 
     <string name="titulo_detalle_mascota">Detalle de la mascota</string>
+    <string name="titulo_editar_mascota">Editar mascota</string>
+    <string name="editar">Editar</string>
+    <string name="mascota_actualizada">Mascota actualizada</string>
 
     <string-array name="dosis">
         <item>Seleccione la dosis</item>

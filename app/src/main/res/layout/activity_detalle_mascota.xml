@@ -80,6 +80,13 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:textSize="18sp" />
+
+        <Button
+            android:id="@+id/btnEditarMascota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/editar" />
     </LinearLayout>
 
 </LinearLayout>

@@ -48,15 +48,15 @@ public class ListaMascotasActivity extends AppCompatActivity {
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new MascotaAdapter(new ArrayList<>(), m -> {
             Intent i = new Intent(this, DetalleMascotaActivity.class);
-            i.putExtra("nombre", m.getNombre());
-            i.putExtra("especie", m.getEspecie());
-            i.putExtra("raza", m.getRaza());
-            i.putExtra("sexo", m.getSexo());
-            i.putExtra("peso", String.valueOf(m.getPeso()));
+            i.putExtra("id", String.valueOf(m.id));
             startActivity(i);
         });
         rv.setAdapter(adapter);
+    }
 
+    @Override
+    protected void onResume() {
+        super.onResume();
         io.execute(() -> {
             List<Mascota> lista = db.mascotaDao().listar();
             runOnUiThread(() -> adapter.setDatos(lista));

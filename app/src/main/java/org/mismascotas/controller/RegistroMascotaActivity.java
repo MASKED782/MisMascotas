@@ -29,6 +29,7 @@ public class RegistroMascotaActivity extends AppCompatActivity {
     Button btnGuardarMascota;
     AppDatabase db;
     ExecutorService io;
+    String id;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -54,6 +55,29 @@ public class RegistroMascotaActivity extends AppCompatActivity {
         rgSexo = findViewById(R.id.rgSexo);
         btnGuardarMascota = findViewById(R.id.btnGuardarMascota);
 
+        id = getIntent().getStringExtra("id");
+        if (id != null) {
+            getSupportActionBar().setTitle(R.string.titulo_editar_mascota);
+            io.execute(() -> {
+                Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
+                runOnUiThread(() -> {
+                    etNombre.setText(m.getNombre());
+                    etRaza.setText(m.getRaza());
+                    etPeso.setText(String.valueOf(m.getPeso()));
+                    for (int i = 0; i < spEspecie.getCount(); i++) {
+                        if (spEspecie.getItemAtPosition(i).toString().equals(m.getEspecie())) {
+                            spEspecie.setSelection(i);
+                        }
+                    }
+                    if (m.getSexo().equals(getString(R.string.macho))) {
+                        rgSexo.check(R.id.rbMacho);
+                    } else {
+                        rgSexo.check(R.id.rbHembra);
+                    }
+                });
+            });
+        }
+
         btnGuardarMascota.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -78,13 +102,24 @@ public class RegistroMascotaActivity extends AppCompatActivity {
 
                     Mascota m = new Mascota(nombre, especie, raza, sexo, Double.parseDouble(peso));
 
-                    io.execute(() -> {
-                        db.mascotaDao().insertar(m);
-                        runOnUiThread(() -> {
-                            Toast.makeText(RegistroMascotaActivity.this, R.string.mascota_registrada, Toast.LENGTH_SHORT).show();
-                            finish();
+                    if (id == null) {
+                        io.execute(() -> {
+                            db.mascotaDao().insertar(m);
+                            runOnUiThread(() -> {
+                                Toast.makeText(RegistroMascotaActivity.this, R.string.mascota_registrada, Toast.LENGTH_SHORT).show();
+                                finish();
+                            });
                         });
-                    });
+                    } else {
+                        m.id = Integer.parseInt(id);
+                        io.execute(() -> {
+                            db.mascotaDao().actualizar(m);
+                            runOnUiThread(() -> {
+                                Toast.makeText(RegistroMascotaActivity.this, R.string.mascota_actualizada, Toast.LENGTH_SHORT).show();
+                                finish();
+                            });
+                        });
+                    }
                 }
             }
         });
