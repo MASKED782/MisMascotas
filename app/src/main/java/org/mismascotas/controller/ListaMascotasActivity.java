@@ -2,6 +2,8 @@ package org.mismascotas.controller;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -24,6 +26,7 @@ import java.util.concurrent.Executors;
 
 public class ListaMascotasActivity extends AppCompatActivity {
     MascotaAdapter adapter;
+    TextView tvListaVacia;
     AppDatabase db;
     ExecutorService io;
 
@@ -44,6 +47,8 @@ public class ListaMascotasActivity extends AppCompatActivity {
         db = AppDatabase.getInstance(this);
         io = Executors.newSingleThreadExecutor();
 
+        tvListaVacia = findViewById(R.id.tvListaVacia);
+
         RecyclerView rv = findViewById(R.id.rvMascotas);
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new MascotaAdapter(new ArrayList<>(), m -> {
@@ -59,7 +64,14 @@ public class ListaMascotasActivity extends AppCompatActivity {
         super.onResume();
         io.execute(() -> {
             List<Mascota> lista = db.mascotaDao().listar();
-            runOnUiThread(() -> adapter.setDatos(lista));
+            runOnUiThread(() -> {
+                adapter.setDatos(lista);
+                if (lista.isEmpty()) {
+                    tvListaVacia.setVisibility(View.VISIBLE);
+                } else {
+                    tvListaVacia.setVisibility(View.GONE);
+                }
+            });
         });
     }
 }
