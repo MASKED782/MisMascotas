@@ -15,11 +15,19 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import org.mismascotas.R;
+import org.mismascotas.model.AppDatabase;
+import org.mismascotas.model.Vacuna;
+
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class RegistroVacunaActivity extends AppCompatActivity {
     EditText etVacuna, etFecha, etLote;
     Spinner spDosis;
     Button btnGuardarVacuna;
+    AppDatabase db;
+    ExecutorService io;
+    String mascotaId;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,6 +49,10 @@ public class RegistroVacunaActivity extends AppCompatActivity {
         spDosis = findViewById(R.id.spDosis);
         btnGuardarVacuna = findViewById(R.id.btnGuardarVacuna);
 
+        db = AppDatabase.getInstance(this);
+        io = Executors.newSingleThreadExecutor();
+        mascotaId = getIntent().getStringExtra("mascotaId");
+
         btnGuardarVacuna.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
@@ -53,8 +65,16 @@ public class RegistroVacunaActivity extends AppCompatActivity {
                 } else if (spDosis.getSelectedItemPosition() == 0) {
                     Toast.makeText(RegistroVacunaActivity.this, R.string.error_dosis, Toast.LENGTH_SHORT).show();
                 } else {
-                    Toast.makeText(RegistroVacunaActivity.this, R.string.vacuna_registrada, Toast.LENGTH_SHORT).show();
-                    finish();
+                    String dosis = spDosis.getSelectedItem().toString();
+                    Vacuna v = new Vacuna(Integer.parseInt(mascotaId), vacuna, dosis, fecha, lote);
+
+                    io.execute(() -> {
+                        db.vacunaDao().insertar(v);
+                        runOnUiThread(() -> {
+                            Toast.makeText(RegistroVacunaActivity.this, R.string.vacuna_registrada, Toast.LENGTH_SHORT).show();
+                            finish();
+                        });
+                    });
                 }
             }
         });

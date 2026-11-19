@@ -87,6 +87,44 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/editar" />
+
+        <Button
+            android:id="@+id/btnEliminarMascota"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:backgroundTint="@color/rojo"
+            android:text="@string/eliminar" />
+
+        <TextView
+            android:id="@+id/tvTituloVacunas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/titulo_vacunas"
+            android:textColor="@color/verde_mascota"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btnRegistrarVacuna"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/menu_registrar_vacuna" />
+
+        <TextView
+            android:id="@+id/tvSinVacunas"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/sin_vacunas"
+            android:visibility="gone" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvVacunas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
     </LinearLayout>
 
 </LinearLayout>

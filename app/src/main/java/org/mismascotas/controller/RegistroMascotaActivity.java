@@ -18,6 +18,7 @@ import androidx.core.view.WindowInsetsCompat;
 import org.mismascotas.R;
 import org.mismascotas.model.AppDatabase;
 import org.mismascotas.model.Mascota;
+import org.mismascotas.model.ReglasMascota;
 
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -87,6 +88,10 @@ public class RegistroMascotaActivity extends AppCompatActivity {
 
                 if (nombre.isEmpty() || raza.isEmpty() || peso.isEmpty()) {
                     Toast.makeText(RegistroMascotaActivity.this, R.string.error_campos_vacios, Toast.LENGTH_SHORT).show();
+                } else if (!ReglasMascota.nombreValido(nombre)) {
+                    Toast.makeText(RegistroMascotaActivity.this, R.string.error_nombre_corto, Toast.LENGTH_SHORT).show();
+                } else if (!ReglasMascota.pesoValido(peso)) {
+                    Toast.makeText(RegistroMascotaActivity.this, R.string.error_peso, Toast.LENGTH_SHORT).show();
                 } else if (spEspecie.getSelectedItemPosition() == 0) {
                     Toast.makeText(RegistroMascotaActivity.this, R.string.error_especie, Toast.LENGTH_SHORT).show();
                 } else if (rgSexo.getCheckedRadioButtonId() == -1) {

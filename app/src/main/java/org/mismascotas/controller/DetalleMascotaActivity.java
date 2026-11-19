@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -12,17 +13,24 @@ import androidx.appcompat.widget.Toolbar;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import org.mismascotas.R;
 import org.mismascotas.model.AppDatabase;
 import org.mismascotas.model.Mascota;
+import org.mismascotas.model.Vacuna;
+import org.mismascotas.view.VacunaAdapter;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class DetalleMascotaActivity extends AppCompatActivity {
-    TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso;
-    Button btnEditarMascota;
+    TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso, tvSinVacunas;
+    Button btnEditarMascota, btnEliminarMascota, btnRegistrarVacuna;
+    VacunaAdapter adapter;
     AppDatabase db;
     ExecutorService io;
     String id;
@@ -49,15 +57,47 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         tvDetalleRaza = findViewById(R.id.tvDetalleRaza);
         tvDetalleSexo = findViewById(R.id.tvDetalleSexo);
         tvDetallePeso = findViewById(R.id.tvDetallePeso);
+        tvSinVacunas = findViewById(R.id.tvSinVacunas);
         btnEditarMascota = findViewById(R.id.btnEditarMascota);
+        btnEliminarMascota = findViewById(R.id.btnEliminarMascota);
+        btnRegistrarVacuna = findViewById(R.id.btnRegistrarVacuna);
 
         id = getIntent().getStringExtra("id");
+
+        RecyclerView rv = findViewById(R.id.rvVacunas);
+        rv.setLayoutManager(new LinearLayoutManager(this));
+        adapter = new VacunaAdapter(new ArrayList<>());
+        rv.setAdapter(adapter);
 
         btnEditarMascota.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View view) {
                 Intent i = new Intent(DetalleMascotaActivity.this, RegistroMascotaActivity.class);
                 i.putExtra("id", id);
+                startActivity(i);
+            }
+        });
+
+        btnEliminarMascota.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                io.execute(() -> {
+                    Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
+                    db.vacunaDao().eliminarPorMascota(Integer.parseInt(id));
+                    db.mascotaDao().eliminar(m);
+                    runOnUiThread(() -> {
+                        Toast.makeText(DetalleMascotaActivity.this, R.string.mascota_eliminada, Toast.LENGTH_SHORT).show();
+                        finish();
+                    });
+                });
+            }
+        });
+
+        btnRegistrarVacuna.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(DetalleMascotaActivity.this, RegistroVacunaActivity.class);
+                i.putExtra("mascotaId", id);
                 startActivity(i);
             }
         });
@@ -68,12 +108,19 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         super.onResume();
         io.execute(() -> {
             Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
+            List<Vacuna> vacunas = db.vacunaDao().listarPorMascota(Integer.parseInt(id));
             runOnUiThread(() -> {
                 tvDetalleNombre.setText(m.getNombre());
                 tvDetalleEspecie.setText(m.getEspecie());
                 tvDetalleRaza.setText(m.getRaza());
                 tvDetalleSexo.setText(m.getSexo());
                 tvDetallePeso.setText(String.valueOf(m.getPeso()));
+                adapter.setDatos(vacunas);
+                if (vacunas.isEmpty()) {
+                    tvSinVacunas.setVisibility(View.VISIBLE);
+                } else {
+                    tvSinVacunas.setVisibility(View.GONE);
+                }
             });
         });
     }

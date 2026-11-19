@@ -9,8 +9,4 @@
     <item android:id="@+id/menu_registrar_mascota"
         android:title="@string/menu_registrar_mascota"
         app:showAsAction="never"/>
-
-    <item android:id="@+id/menu_registrar_vacuna"
-        android:title="@string/menu_registrar_vacuna"
-        app:showAsAction="never"/>
 </menu>
