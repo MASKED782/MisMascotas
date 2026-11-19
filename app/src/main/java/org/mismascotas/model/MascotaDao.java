@@ -19,7 +19,7 @@ public interface MascotaDao {
     @Delete
     int eliminar(Mascota m);
 
-    @Query("SELECT * FROM mascotas ORDER BY nombre")
+    @Query("SELECT * FROM mascotas ORDER BY nombre COLLATE NOCASE")
     List<Mascota> listar();
 
     @Query("SELECT * FROM mascotas WHERE id = :id")
