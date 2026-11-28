@@ -20,7 +20,9 @@ import org.mismascotas.R;
 import org.mismascotas.model.AppDatabase;
 import org.mismascotas.model.Mascota;
 import org.mismascotas.model.Vacuna;
+import org.mismascotas.model.VisitaVeterinaria;
 import org.mismascotas.view.VacunaAdapter;
+import org.mismascotas.view.VisitaAdapter;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -28,9 +30,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class DetalleMascotaActivity extends AppCompatActivity {
-    TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso, tvSinVacunas;
-    Button btnEditarMascota, btnEliminarMascota, btnRegistrarVacuna;
+    TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso, tvSinVacunas, tvSinVisitas;
+    Button btnEditarMascota, btnEliminarMascota, btnRegistrarVacuna, btnRegistrarVisita;
     VacunaAdapter adapter;
+    VisitaAdapter visitaAdapter;
     AppDatabase db;
     ExecutorService io;
     String id;
@@ -61,6 +64,8 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         btnEditarMascota = findViewById(R.id.btnEditarMascota);
         btnEliminarMascota = findViewById(R.id.btnEliminarMascota);
         btnRegistrarVacuna = findViewById(R.id.btnRegistrarVacuna);
+        tvSinVisitas = findViewById(R.id.tvSinVisitas);
+        btnRegistrarVisita = findViewById(R.id.btnRegistrarVisita);
 
         id = getIntent().getStringExtra("id");
 
@@ -68,6 +73,11 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         rv.setLayoutManager(new LinearLayoutManager(this));
         adapter = new VacunaAdapter(new ArrayList<>());
         rv.setAdapter(adapter);
+
+        RecyclerView rvVisitas = findViewById(R.id.rvVisitas);
+        rvVisitas.setLayoutManager(new LinearLayoutManager(this));
+        visitaAdapter = new VisitaAdapter(new ArrayList<>());
+        rvVisitas.setAdapter(visitaAdapter);
 
         btnEditarMascota.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -84,6 +94,7 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                 io.execute(() -> {
                     Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
                     db.vacunaDao().eliminarPorMascota(Integer.parseInt(id));
+                    db.visitaDao().eliminarPorMascota(Integer.parseInt(id));
                     db.mascotaDao().eliminar(m);
                     runOnUiThread(() -> {
                         Toast.makeText(DetalleMascotaActivity.this, R.string.mascota_eliminada, Toast.LENGTH_SHORT).show();
@@ -101,6 +112,15 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                 startActivity(i);
             }
         });
+
+        btnRegistrarVisita.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(DetalleMascotaActivity.this, RegistroVisitaActivity.class);
+                i.putExtra("mascotaId", id);
+                startActivity(i);
+            }
+        });
     }
 
     @Override
@@ -109,6 +129,7 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         io.execute(() -> {
             Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
             List<Vacuna> vacunas = db.vacunaDao().listarPorMascota(Integer.parseInt(id));
+            List<VisitaVeterinaria> visitas = db.visitaDao().listarPorMascota(Integer.parseInt(id));
             runOnUiThread(() -> {
                 tvDetalleNombre.setText(m.getNombre());
                 tvDetalleEspecie.setText(m.getEspecie());
@@ -120,6 +141,12 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                     tvSinVacunas.setVisibility(View.VISIBLE);
                 } else {
                     tvSinVacunas.setVisibility(View.GONE);
+                }
+                visitaAdapter.setDatos(visitas);
+                if (visitas.isEmpty()) {
+                    tvSinVisitas.setVisibility(View.VISIBLE);
+                } else {
+                    tvSinVisitas.setVisibility(View.GONE);
                 }
             });
         });
