@@ -48,6 +48,23 @@
     <string name="error_nombre_corto">El nombre debe tener al menos 2 letras</string>
     <string name="error_peso">El peso debe ser mayor que 0 y como máximo 100 kg</string>
 
+    <string name="titulo_registro_visita">Registrar visita veterinaria</string>
+    <string name="titulo_visitas">Visitas veterinarias</string>
+    <string name="registrar_visita">Registrar visita</string>
+    <string name="sin_visitas">Esta mascota aún no tiene visitas registradas.</string>
+    <string name="etiqueta_fecha_visita">Fecha de la visita</string>
+    <string name="etiqueta_veterinario">Veterinario o clínica</string>
+    <string name="hint_veterinario">Ej. Clínica San Martín</string>
+    <string name="etiqueta_motivo">Motivo</string>
+    <string name="hint_motivo">Ej. Control anual</string>
+    <string name="etiqueta_diagnostico">Diagnóstico</string>
+    <string name="hint_diagnostico">Ej. Sano, peso adecuado</string>
+    <string name="etiqueta_costo">Costo (S/)</string>
+    <string name="hint_costo">Ej. 50</string>
+    <string name="error_fecha">Ingrese una fecha válida (dd/mm/aaaa) que no sea futura</string>
+    <string name="error_costo">El costo debe estar entre 0 y 5000 soles</string>
+    <string name="visita_registrada">Visita registrada</string>
+
     <string-array name="dosis">
         <item>Seleccione la dosis</item>
         <item>Primera dosis</item>
