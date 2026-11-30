@@ -19,8 +19,10 @@ import androidx.recyclerview.widget.RecyclerView;
 import org.mismascotas.R;
 import org.mismascotas.model.AppDatabase;
 import org.mismascotas.model.Mascota;
+import org.mismascotas.model.Medicamento;
 import org.mismascotas.model.Vacuna;
 import org.mismascotas.model.VisitaVeterinaria;
+import org.mismascotas.view.MedicamentoAdapter;
 import org.mismascotas.view.VacunaAdapter;
 import org.mismascotas.view.VisitaAdapter;
 
@@ -30,10 +32,11 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 public class DetalleMascotaActivity extends AppCompatActivity {
-    TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso, tvSinVacunas, tvSinVisitas;
-    Button btnEditarMascota, btnEliminarMascota, btnRegistrarVacuna, btnRegistrarVisita;
+    TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso, tvSinVacunas, tvSinVisitas, tvSinMedicamentos;
+    Button btnEditarMascota, btnEliminarMascota, btnVerHistorial, btnRegistrarVacuna, btnRegistrarVisita, btnRegistrarMedicamento;
     VacunaAdapter adapter;
     VisitaAdapter visitaAdapter;
+    MedicamentoAdapter medicamentoAdapter;
     AppDatabase db;
     ExecutorService io;
     String id;
@@ -66,6 +69,9 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         btnRegistrarVacuna = findViewById(R.id.btnRegistrarVacuna);
         tvSinVisitas = findViewById(R.id.tvSinVisitas);
         btnRegistrarVisita = findViewById(R.id.btnRegistrarVisita);
+        tvSinMedicamentos = findViewById(R.id.tvSinMedicamentos);
+        btnRegistrarMedicamento = findViewById(R.id.btnRegistrarMedicamento);
+        btnVerHistorial = findViewById(R.id.btnVerHistorial);
 
         id = getIntent().getStringExtra("id");
 
@@ -78,6 +84,11 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         rvVisitas.setLayoutManager(new LinearLayoutManager(this));
         visitaAdapter = new VisitaAdapter(new ArrayList<>());
         rvVisitas.setAdapter(visitaAdapter);
+
+        RecyclerView rvMedicamentos = findViewById(R.id.rvMedicamentos);
+        rvMedicamentos.setLayoutManager(new LinearLayoutManager(this));
+        medicamentoAdapter = new MedicamentoAdapter(new ArrayList<>());
+        rvMedicamentos.setAdapter(medicamentoAdapter);
 
         btnEditarMascota.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -95,6 +106,7 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                     Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
                     db.vacunaDao().eliminarPorMascota(Integer.parseInt(id));
                     db.visitaDao().eliminarPorMascota(Integer.parseInt(id));
+                    db.medicamentoDao().eliminarPorMascota(Integer.parseInt(id));
                     db.mascotaDao().eliminar(m);
                     runOnUiThread(() -> {
                         Toast.makeText(DetalleMascotaActivity.this, R.string.mascota_eliminada, Toast.LENGTH_SHORT).show();
@@ -121,6 +133,24 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                 startActivity(i);
             }
         });
+
+        btnRegistrarMedicamento.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(DetalleMascotaActivity.this, RegistroMedicamentoActivity.class);
+                i.putExtra("mascotaId", id);
+                startActivity(i);
+            }
+        });
+
+        btnVerHistorial.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(DetalleMascotaActivity.this, HistorialActivity.class);
+                i.putExtra("mascotaId", id);
+                startActivity(i);
+            }
+        });
     }
 
     @Override
@@ -130,6 +160,7 @@ public class DetalleMascotaActivity extends AppCompatActivity {
             Mascota m = db.mascotaDao().buscarPorId(Integer.parseInt(id));
             List<Vacuna> vacunas = db.vacunaDao().listarPorMascota(Integer.parseInt(id));
             List<VisitaVeterinaria> visitas = db.visitaDao().listarPorMascota(Integer.parseInt(id));
+            List<Medicamento> medicamentos = db.medicamentoDao().listarPorMascota(Integer.parseInt(id));
             runOnUiThread(() -> {
                 tvDetalleNombre.setText(m.getNombre());
                 tvDetalleEspecie.setText(m.getEspecie());
@@ -147,6 +178,12 @@ public class DetalleMascotaActivity extends AppCompatActivity {
                     tvSinVisitas.setVisibility(View.VISIBLE);
                 } else {
                     tvSinVisitas.setVisibility(View.GONE);
+                }
+                medicamentoAdapter.setDatos(medicamentos);
+                if (medicamentos.isEmpty()) {
+                    tvSinMedicamentos.setVisibility(View.VISIBLE);
+                } else {
+                    tvSinMedicamentos.setVisibility(View.GONE);
                 }
             });
         });

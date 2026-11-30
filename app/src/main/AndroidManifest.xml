@@ -37,6 +37,16 @@
             android:label="@string/titulo_registro_visita"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".controller.RegistroMedicamentoActivity"
+            android:exported="false"
+            android:label="@string/titulo_registro_medicamento"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".controller.HistorialActivity"
+            android:exported="false"
+            android:label="@string/titulo_historial"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".controller.ListaMascotasActivity"
             android:exported="false"
             android:label="@string/menu_mis_mascotas"

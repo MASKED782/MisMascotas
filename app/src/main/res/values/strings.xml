@@ -65,6 +65,27 @@
     <string name="error_costo">El costo debe estar entre 0 y 5000 soles</string>
     <string name="visita_registrada">Visita registrada</string>
 
+    <string name="titulo_registro_medicamento">Registrar medicamento</string>
+    <string name="titulo_medicamentos">Medicamentos</string>
+    <string name="registrar_medicamento">Registrar medicamento</string>
+    <string name="sin_medicamentos">Esta mascota aún no tiene medicamentos registrados.</string>
+    <string name="etiqueta_medicamento">Medicamento</string>
+    <string name="hint_medicamento">Ej. Amoxicilina</string>
+    <string name="etiqueta_dosis_medicamento">Dosis por toma</string>
+    <string name="hint_dosis_medicamento">Ej. 5 ml</string>
+    <string name="etiqueta_frecuencia">Cada cuántas horas</string>
+    <string name="hint_frecuencia">Ej. 8</string>
+    <string name="etiqueta_fecha_inicio">Fecha de inicio</string>
+    <string name="etiqueta_dias">Duración del tratamiento (días)</string>
+    <string name="hint_dias">Ej. 7</string>
+    <string name="error_frecuencia">La frecuencia debe estar entre 1 y 24 horas</string>
+    <string name="error_dias">La duración debe estar entre 1 y 90 días</string>
+    <string name="medicamento_registrado">Medicamento registrado</string>
+
+    <string name="titulo_historial">Historial médico</string>
+    <string name="ver_historial">Ver historial médico</string>
+    <string name="sin_historial">Esta mascota aún no tiene vacunas, visitas ni medicamentos registrados.</string>
+
     <string-array name="dosis">
         <item>Seleccione la dosis</item>
         <item>Primera dosis</item>

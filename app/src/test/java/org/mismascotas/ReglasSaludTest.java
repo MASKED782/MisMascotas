@@ -1,5 +1,6 @@
 package org.mismascotas;
 
+import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
 
@@ -46,5 +47,35 @@ public class ReglasSaludTest {
     @Test
     public void costoConLetrasNoEsValido() {
         assertFalse(ReglasSalud.costoValido("cien"));
+    }
+
+    @Test
+    public void frecuenciaDeOchoHorasEsValida() {
+        assertTrue(ReglasSalud.frecuenciaValida("8"));
+    }
+
+    @Test
+    public void frecuenciaCeroNoEsValida() {
+        assertFalse(ReglasSalud.frecuenciaValida("0"));
+    }
+
+    @Test
+    public void frecuenciaMayorA24NoEsValida() {
+        assertFalse(ReglasSalud.frecuenciaValida("25"));
+    }
+
+    @Test
+    public void duracionDeSieteDiasEsValida() {
+        assertTrue(ReglasSalud.duracionValida("7"));
+    }
+
+    @Test
+    public void duracionMayorA90NoEsValida() {
+        assertFalse(ReglasSalud.duracionValida("91"));
+    }
+
+    @Test
+    public void cadaOchoHorasPorSieteDiasSonVeintiunTomas() {
+        assertEquals(21, ReglasSalud.totalTomas(8, 7));
     }
 }
