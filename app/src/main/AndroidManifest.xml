@@ -47,6 +47,11 @@
             android:label="@string/titulo_historial"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".controller.ConsejosActivity"
+            android:exported="false"
+            android:label="@string/menu_consejos"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".controller.ListaMascotasActivity"
             android:exported="false"
             android:label="@string/menu_mis_mascotas"

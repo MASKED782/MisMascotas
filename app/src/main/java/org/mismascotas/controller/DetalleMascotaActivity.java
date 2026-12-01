@@ -33,7 +33,7 @@ import java.util.concurrent.Executors;
 
 public class DetalleMascotaActivity extends AppCompatActivity {
     TextView tvDetalleNombre, tvDetalleEspecie, tvDetalleRaza, tvDetalleSexo, tvDetallePeso, tvSinVacunas, tvSinVisitas, tvSinMedicamentos;
-    Button btnEditarMascota, btnEliminarMascota, btnVerHistorial, btnRegistrarVacuna, btnRegistrarVisita, btnRegistrarMedicamento;
+    Button btnEditarMascota, btnEliminarMascota, btnVerHistorial, btnVerConsejos, btnRegistrarVacuna, btnRegistrarVisita, btnRegistrarMedicamento;
     VacunaAdapter adapter;
     VisitaAdapter visitaAdapter;
     MedicamentoAdapter medicamentoAdapter;
@@ -72,6 +72,7 @@ public class DetalleMascotaActivity extends AppCompatActivity {
         tvSinMedicamentos = findViewById(R.id.tvSinMedicamentos);
         btnRegistrarMedicamento = findViewById(R.id.btnRegistrarMedicamento);
         btnVerHistorial = findViewById(R.id.btnVerHistorial);
+        btnVerConsejos = findViewById(R.id.btnVerConsejos);
 
         id = getIntent().getStringExtra("id");
 
@@ -148,6 +149,15 @@ public class DetalleMascotaActivity extends AppCompatActivity {
             public void onClick(View view) {
                 Intent i = new Intent(DetalleMascotaActivity.this, HistorialActivity.class);
                 i.putExtra("mascotaId", id);
+                startActivity(i);
+            }
+        });
+
+        btnVerConsejos.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Intent i = new Intent(DetalleMascotaActivity.this, ConsejosActivity.class);
+                i.putExtra("especie", tvDetalleEspecie.getText().toString());
                 startActivity(i);
             }
         });
