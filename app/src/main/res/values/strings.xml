@@ -17,7 +17,6 @@
     <string name="hembra">Hembra</string>
     <string name="etiqueta_peso">Peso (kg)</string>
     <string name="hint_peso">Ej. 12.5</string>
-    <string name="esterilizado">Esterilizado</string>
     <string name="guardar">Guardar</string>
     <string name="error_campos_vacios">Complete todos los campos</string>
     <string name="error_especie">Seleccione una especie</string>
@@ -32,7 +31,6 @@
     <string name="hint_fecha">Ej. 10/11/2026</string>
     <string name="etiqueta_lote">Lote</string>
     <string name="hint_lote">Ej. L2026-45</string>
-    <string name="recordar_proxima_dosis">Recordar la próxima dosis</string>
     <string name="error_dosis">Seleccione el número de dosis</string>
     <string name="vacuna_registrada">Vacuna registrada</string>
 
@@ -84,6 +82,9 @@
 
     <string name="titulo_historial">Historial médico</string>
     <string name="ver_historial">Ver historial médico</string>
+    <string name="menu_consejos">Consejos de cuidado</string>
+    <string name="ver_consejos">Ver consejos</string>
+    <string name="ver_consejos_especie">Consejos para su especie</string>
     <string name="sin_historial">Esta mascota aún no tiene vacunas, visitas ni medicamentos registrados.</string>
 
     <string-array name="dosis">

@@ -16,6 +16,7 @@ import androidx.core.view.WindowInsetsCompat;
 
 import org.mismascotas.R;
 import org.mismascotas.model.AppDatabase;
+import org.mismascotas.model.ReglasSalud;
 import org.mismascotas.model.Vacuna;
 
 import java.util.concurrent.ExecutorService;
@@ -62,6 +63,8 @@ public class RegistroVacunaActivity extends AppCompatActivity {
 
                 if (vacuna.isEmpty() || fecha.isEmpty() || lote.isEmpty()) {
                     Toast.makeText(RegistroVacunaActivity.this, R.string.error_campos_vacios, Toast.LENGTH_SHORT).show();
+                } else if (!ReglasSalud.fechaValida(fecha)) {
+                    Toast.makeText(RegistroVacunaActivity.this, R.string.error_fecha, Toast.LENGTH_SHORT).show();
                 } else if (spDosis.getSelectedItemPosition() == 0) {
                     Toast.makeText(RegistroVacunaActivity.this, R.string.error_dosis, Toast.LENGTH_SHORT).show();
                 } else {

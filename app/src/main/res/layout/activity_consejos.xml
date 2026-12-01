@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".controller.ConsejosActivity">
+
+    <include
+        android:id="@+id/toolbar"
+        layout="@layout/mi_toolbar" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:id="@+id/tvEspecieConsejo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/etiqueta_especie" />
+
+        <Spinner
+            android:id="@+id/spEspecieConsejo"
+            android:layout_width="match_parent"
+            android:layout_height="48dp"
+            android:entries="@array/especies" />
+
+        <Button
+            android:id="@+id/btnVerConsejos"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="@string/ver_consejos" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvConsejos"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="8dp" />
+    </LinearLayout>
+
+</LinearLayout>

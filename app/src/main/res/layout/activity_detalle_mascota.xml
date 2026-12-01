@@ -108,6 +108,13 @@
                 android:backgroundTint="@color/naranja_mascota"
                 android:text="@string/ver_historial" />
 
+            <Button
+                android:id="@+id/btnVerConsejos"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/ver_consejos_especie" />
+
             <TextView
                 android:id="@+id/tvTituloVacunas"
                 android:layout_width="wrap_content"
