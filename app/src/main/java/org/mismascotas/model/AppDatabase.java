@@ -9,12 +9,13 @@ import androidx.room.RoomDatabase;
 import androidx.room.migration.Migration;
 import androidx.sqlite.db.SupportSQLiteDatabase;
 
-@Database(entities = {Mascota.class, Vacuna.class, VisitaVeterinaria.class, Medicamento.class}, version = 4, exportSchema = false)
+@Database(entities = {Mascota.class, Vacuna.class, VisitaVeterinaria.class, Medicamento.class, Consejo.class}, version = 5, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
     public abstract MascotaDao mascotaDao();
     public abstract VacunaDao vacunaDao();
     public abstract VisitaDao visitaDao();
     public abstract MedicamentoDao medicamentoDao();
+    public abstract ConsejoDao consejoDao();
 
     private static volatile AppDatabase INSTANCE;
 
@@ -52,6 +53,15 @@ public abstract class AppDatabase extends RoomDatabase {
         }
     };
 
+    static final Migration MIGRACION_4_5 = new Migration(4, 5) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase database) {
+            database.execSQL("CREATE TABLE IF NOT EXISTS `consejos` ("
+                    + "`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, "
+                    + "`especie` TEXT, `titulo` TEXT, `descripcion` TEXT)");
+        }
+    };
+
     public static AppDatabase getInstance(Context ctx) {
         if (INSTANCE == null) {
             synchronized (AppDatabase.class) {
@@ -59,7 +69,7 @@ public abstract class AppDatabase extends RoomDatabase {
                     INSTANCE = Room.databaseBuilder(
                             ctx.getApplicationContext(),
                             AppDatabase.class, "mismascotas.db")
-                            .addMigrations(MIGRACION_1_2, MIGRACION_2_3, MIGRACION_3_4)
+                            .addMigrations(MIGRACION_1_2, MIGRACION_2_3, MIGRACION_3_4, MIGRACION_4_5)
                             .build();
                 }
             }
