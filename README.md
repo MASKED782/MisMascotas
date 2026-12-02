@@ -1,16 +1,41 @@
 # MisMascotas
 
-Aplicación Android para la gestión integral de mascotas: registro de cada mascota, su salud, vacunas y cuidados.
+Aplicación Android para la gestión integral de mascotas: registro de cada mascota, sus vacunas, visitas veterinarias y medicamentos, un historial médico ordenado y consejos de cuidado según la especie.
 Proyecto del curso Desarrollo de Aplicaciones Móviles, Universidad de Huánuco.
+
+## Documentación (Word)
+
+| Documento | Archivo |
+|---|---|
+| Análisis y Diseño (requerimientos y UML reformulados) | [documentacion/01_Analisis_y_Diseno_MisMascotas.docx](documentacion/01_Analisis_y_Diseno_MisMascotas.docx) |
+| Informe de Desarrollo y Pruebas | [documentacion/02_Informe_Desarrollo_y_Pruebas_MisMascotas.docx](documentacion/02_Informe_Desarrollo_y_Pruebas_MisMascotas.docx) |
+| Manual de Instalación y Uso | [documentacion/03_Manual_Instalacion_y_Uso_MisMascotas.docx](documentacion/03_Manual_Instalacion_y_Uso_MisMascotas.docx) |
+
+Los diagramas UML están en [documentacion/diagramas](documentacion/diagramas): archivos `.drawio` (se abren en draw.io / app.diagrams.net) y su imagen `.png`.
+Los scripts de la base de datos están en [base_de_datos](base_de_datos).
 
 ## Tecnologías
 
-- Android Studio, lenguaje Java
-- Paquete: `org.mismascotas`
+- Android Studio, lenguaje Java, paquete `org.mismascotas`
 - Android 8.0 (API 26) o superior
+- Room 2.8.5 (SQLite) para guardar los datos en el teléfono, versión 5 de la base de datos
 - RecyclerView para las listas
-- Room (SQLite) para guardar los datos en el teléfono
 - Arquitectura MVC
+- JUnit 4 para las pruebas unitarias (28 pruebas)
+
+## Módulos
+
+| Módulo | Estado |
+|---|---|
+| Interfaz y navegación (Toolbar y menú) | Hecho |
+| Registro, listado, detalle, edición y eliminación de mascotas | Hecho |
+| Reglas de negocio con pruebas unitarias | Hecho |
+| Vacunas | Hecho |
+| Visitas veterinarias | Hecho |
+| Medicamentos y total de tomas | Hecho |
+| Historial médico | Hecho |
+| Consejos de cuidado por especie | Hecho |
+| Scripts de base de datos | Hecho |
 
 ## Instalación y ejecución
 
@@ -18,64 +43,48 @@ Proyecto del curso Desarrollo de Aplicaciones Móviles, Universidad de Huánuco.
    ```
    git clone https://github.com/MASKED782/MisMascotas.git
    ```
-2. Abrir la carpeta `MisMascotas` en Android Studio (File → Open).
-3. Esperar a que termine la sincronización de Gradle.
-4. Elegir un emulador o un celular con Android 8.0 o superior y pulsar **Run ▶**.
+2. Abrir la carpeta `MisMascotas` en Android Studio (File → Open) y esperar la sincronización de Gradle.
+3. Elegir un emulador o un celular con Android 8.0 o superior y pulsar **Run ▶**.
+4. La base de datos se crea sola al abrir la aplicación. Para cargar datos de prueba, seguir el Manual de Instalación y Uso (sección 3.4).
 
-## Módulos terminados
-
-| Módulo | Estado |
-|---|---|
-| Interfaz y navegación entre pantallas | Hecho |
-| Registro de mascotas guardado en Room | Hecho |
-| Listado y detalle de mascotas desde Room | Hecho |
-| Registro de vacunas por mascota | En proceso |
-
-El detalle de todos los módulos, sus pesos y el porcentaje de avance está en [PLAN_DE_AVANCE.docx](PLAN_DE_AVANCE.docx).
-La bitácora de la semana está en [BITACORA.docx](BITACORA.docx).
+No se necesita usuario ni contraseña.
 
 ## Estructura MVC
 
 ```
 app/src/main/java/org/mismascotas/
-├── model/        Mascota (Entity), MascotaDao, AppDatabase
-├── view/         MascotaAdapter
-└── controller/   Activities (eventos, navegación y llamadas al DAO)
-app/src/main/res/layout/   layouts XML
+├── model/        Entidades (Mascota, Vacuna, VisitaVeterinaria, Medicamento, Consejo),
+│                 DAO, AppDatabase, ReglasMascota, ReglasSalud, HistorialMedico,
+│                 EventoHistorial, ConsejosIniciales
+├── view/         Adapters de los RecyclerView
+└── controller/   Activities (eventos, validaciones, navegación y llamadas al DAO)
+app/src/main/res/layout/   layouts XML (vista)
+app/src/test/              pruebas unitarias
+base_de_datos/             scripts SQL de estructura y datos de ejemplo
+documentacion/             documentos Word y diagramas UML
+evidencias/capturas/       capturas de cada módulo
 ```
 
-Las consultas a la base de datos están solo en el DAO y se ejecutan en un hilo secundario con `ExecutorService`; las Activities actualizan la pantalla con `runOnUiThread`.
+Las consultas a la base de datos están solo en los DAO y se ejecutan en un hilo secundario con `ExecutorService`; las Activities actualizan la pantalla con `runOnUiThread`.
 
 ## Pantallas (Activities)
 
 | Activity | Descripción |
 |---|---|
-| `MainActivity` | Pantalla de inicio con Toolbar y menú de opciones |
-| `RegistroMascotaActivity` | Formulario de registro de mascota (guarda en Room) |
-| `RegistroVacunaActivity` | Formulario de registro de vacuna |
-| `ListaMascotasActivity` | Lista de mascotas guardadas (RecyclerView) |
-| `DetalleMascotaActivity` | Detalle de la mascota seleccionada |
+| `MainActivity` | Inicio con Toolbar y menú de opciones |
+| `ListaMascotasActivity` | Lista de mascotas en orden alfabético |
+| `DetalleMascotaActivity` | Detalle con vacunas, visitas y medicamentos |
+| `RegistroMascotaActivity` | Registro y edición de mascota |
+| `RegistroVacunaActivity` | Registro de vacuna |
+| `RegistroVisitaActivity` | Registro de visita veterinaria |
+| `RegistroMedicamentoActivity` | Registro de medicamento |
+| `HistorialActivity` | Historial médico de la mascota |
+| `ConsejosActivity` | Consejos de cuidado por especie |
 
-## Capturas del avance (Hito 2)
+## Capturas
 
-### 08. Registro de mascota
-<img src="evidencias/capturas/08_registro_mascota_room.png" width="250">
-
-### 09. Mascota guardada en la base de datos
-<img src="evidencias/capturas/09_mascota_guardada_room.png" width="250">
-
-### 10. Listado de mascotas desde Room
-<img src="evidencias/capturas/10_listado_mascotas_room.png" width="250">
-
-### 11. Detalle de la mascota
-<img src="evidencias/capturas/11_detalle_mascota_room.png" width="250">
-
-## Capturas del Hito 1
-
-| Inicio | Menú | Registro de mascota |
-|---|---|---|
-| <img src="evidencias/capturas/01_inicio.png" width="200"> | <img src="evidencias/capturas/02_menu.png" width="200"> | <img src="evidencias/capturas/03_registro_mascota.png" width="200"> |
-
-| Validación | Registro de vacuna | Lista | Detalle |
+| Detalle con visitas | Medicamentos | Historial médico | Consejos |
 |---|---|---|---|
-| <img src="evidencias/capturas/04_validacion_campos_vacios.png" width="160"> | <img src="evidencias/capturas/05_registro_vacuna.png" width="160"> | <img src="evidencias/capturas/06_lista_mascotas.png" width="160"> | <img src="evidencias/capturas/07_detalle_mascota.png" width="160"> |
+| <img src="evidencias/capturas/33_visitas_detalle.png" width="170"> | <img src="evidencias/capturas/36_medicamentos_detalle.png" width="170"> | <img src="evidencias/capturas/37_historial_medico.png" width="170"> | <img src="evidencias/capturas/39_consejos_especie.png" width="170"> |
+
+Todas las capturas están en [evidencias/capturas](evidencias/capturas).
